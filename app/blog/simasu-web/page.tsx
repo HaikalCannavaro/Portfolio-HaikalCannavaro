@@ -1,11 +1,12 @@
-"use client";
-
 import React from "react";
 import styles from "../blog.module.css";
 import ProjectBackLink from "../../../components/projects/ProjectBackLink";
 import ProjectNavigation from "../../../components/projects/ProjectNavigation";
 import Link from "next/link";
 import Image from "next/image";
+import { storyMetadata } from "../../../lib/site";
+
+export const metadata = storyMetadata("/blog/simasu-web");
 
 export default function SimasuWebCaseStudy() {
   return (
@@ -46,6 +47,7 @@ export default function SimasuWebCaseStudy() {
         {/* GAMBAR HERO */}
         <div className={styles.heroImageWrapper} data-story-cover>
           <Image
+            priority
             width={1400}
             height={900}
             sizes="(max-width:768px) 90vw, 65vw"

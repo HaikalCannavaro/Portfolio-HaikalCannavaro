@@ -1,6 +1,8 @@
 import "./globals.css";
+import type { Metadata } from "next";
 import localFont from "next/font/local";
 import SplashScreen from '../components/brand/SplashScreen';
+import { baseOpenGraph, siteDescription, siteName, siteUrl } from "../lib/site";
 
 const hero = localFont({
   src: "./fonts/PressStart2P.woff2",
@@ -27,9 +29,13 @@ const meta = localFont({
   fallback: ["monospace"],
 });
 
-export const metadata = {
-  title: "Portfolio Haikal Cannavaro",
-  description: "Made by Haikal Cannavaro",
+// Canonical URLs and og:url are set per page, because values here would be inherited by every route.
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: { default: siteName, template: "%s · Haikal Cannavaro" },
+  description: siteDescription,
+  openGraph: { ...baseOpenGraph, title: siteName, description: siteDescription },
+  twitter: { card: "summary_large_image" },
 };
 
 interface RootLayoutProps {
