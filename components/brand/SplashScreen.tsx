@@ -286,7 +286,10 @@ export default function SplashScreen({ children }: { children: React.ReactNode }
                 </span>
 
                 <div className={styles.actionSlot}>
-                  <AnimatePresence mode="wait">
+                  {/* Not mode="wait": when parsing the 3D model blocks the main thread, the status
+                      changes several times at once and a waiting exit could keep the Enter button
+                      from ever mounting. */}
+                  <AnimatePresence>
                     {!isComplete ? (
                       <motion.span
                         key={`status-${statusIndex}`}
