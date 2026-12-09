@@ -223,12 +223,17 @@
   letter-spacing: -0.01em;
 }
 
+/* The status lines and the Enter button share one grid cell, so a leaving item
+   cross-fades over the arriving one instead of holding it back. */
 .actionSlot {
   min-height: 54px;
   margin-top: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
+}
+
+.actionSlot > * {
+  grid-area: 1 / 1;
 }
 
 .statusText {

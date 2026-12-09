@@ -46,7 +46,9 @@ const RootLayout: React.FC<RootLayoutProps> = ({ children }) => {
           try { root.dataset.theme = localStorage.getItem('haikal-portfolio-theme') === 'dark' ? 'dark' : 'light'; }
           catch { root.dataset.theme = 'light'; }
           try { seen = sessionStorage.getItem('hc-portfolio-splash-seen') === '1'; } catch {}
-          if (!seen && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.dataset.splash = 'pending';
+          // Only the home page opens with the splash; deep links to stories and /projects show their content right away.
+          var home = location.pathname === '/';
+          if (home && !seen && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.dataset.splash = 'pending';
         })();` }} />
       </head>
       <body>
