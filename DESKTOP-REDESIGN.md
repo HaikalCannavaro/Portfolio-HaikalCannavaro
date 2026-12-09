@@ -22,10 +22,12 @@ No dependency changes are required. The project already includes Three.js, React
 
 ## Model files
 
-- `public/models/haikal-avatar.glb`: self-contained, web-ready model, approximately 4.8 MiB.
-- `public/models/haikal-avatar-poster.png`: transparent render used as a loading/fallback portrait.
+- `public/models/haikal-avatar.glb`: self-contained, web-ready model, approximately 1 MiB.
+- `public/models/haikal-avatar-poster.webp`: transparent render used as a loading/fallback portrait.
 
-The supplied OBJ had 558,096 triangles. The web model has 111,618 triangles (80% reduction), with its original embedded texture preserved. It uses standard glTF vertex colors and needs no external decoder service. The original uploaded ZIP is not changed.
+The supplied OBJ had 558,096 triangles. The web model has 111,618 triangles (80% reduction). It uses standard glTF vertex colors and needs no external decoder service.
+
+The GLB was later compressed with gltf-transform (`optimize --compress meshopt --texture-compress webp --texture-size 2048 --simplify false`): every triangle is kept, vertex attributes are quantized and meshopt-compressed, and the 4096 px texture is now a 2048 px WebP. The meshopt decoder ships with drei's `useGLTF`, so nothing extra is loaded. The original uploaded ZIP is not changed.
 
 The Instagram reference informed the character-led presentation and interactive framing. This version keeps the portfolio's established cream/cobalt direction rather than copying the reference's dark design.
 
