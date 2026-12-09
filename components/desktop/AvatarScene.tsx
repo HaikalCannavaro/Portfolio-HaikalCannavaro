@@ -15,6 +15,19 @@ class SceneBoundary extends Component<{ children: ReactNode; onError: () => void
   render() { return this.state.failed ? null : this.props.children; }
 }
 
+// The Canvas creates its WebGL context outside React's render, so SceneBoundary cannot
+// catch a missing context. Check first, and release the probe context straight away.
+function webglAvailable() {
+  try {
+    const canvas = document.createElement("canvas");
+    const gl = canvas.getContext("webgl2") ?? canvas.getContext("webgl");
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    return gl !== null;
+  } catch {
+    return false;
+  }
+}
+
 function Avatar({ animate, gaze, onReady }: { animate: boolean; gaze: RefObject<{ x: number; y: number }>; onReady: () => void }) {
   const { scene } = useGLTF("/models/haikal-avatar.glb");
   const group = useRef<Group>(null);
@@ -34,7 +47,8 @@ export default function AvatarScene() {
   const visible = useInView(holder, { margin: "100px" });
   const animate = useDesktopMotion();
   const [ready, setReady] = useState(false);
-  const [failed, setFailed] = useState(false);
+  // AvatarScene is loaded with ssr: false, so the browser check can run during the first render.
+  const [failed, setFailed] = useState(() => !webglAvailable());
   const [reset, setReset] = useState(0);
   const [paused, setPaused] = useState(false);
   const moving = animate && visible && !paused;
