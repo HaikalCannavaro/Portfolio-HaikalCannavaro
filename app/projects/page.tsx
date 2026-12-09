@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { projects } from "../../components/work/projects";
 import ProjectNavigation from "../../components/projects/ProjectNavigation";
+import { emailHref } from "../../components/content/profile";
 import styles from "./Projects.module.css";
 const categories = ["AI", "Web", "Mobile", "Web"];
 const filters = ["All", "Web", "Mobile", "AI"];
@@ -114,7 +115,7 @@ export default function ProjectsPage() {
           <br />
           could be <em>ours.</em>
         </p>
-        <a href="mailto:haikalcannavaro64@gmail.com">Let’s talk ↗</a>
+        <a href={emailHref}>Let’s talk ↗</a>
         <Link href="/">Back to portfolio ↑</Link>
       </footer>
     </main>

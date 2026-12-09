@@ -13,13 +13,9 @@ import { projects } from "../work/projects";
 import ThemeToggle from "../desktop/ThemeToggle";
 import useActiveMobileSection from "../../hooks/useActiveMobileSection";
 import { isPlainClick, navigateWithCover, rememberCard, restoreCardPosition } from "./projectStoryNavigation";
+import { bio, education, emailHref, mobileSkillGroups as groups, socials } from "../content/profile";
 import styles from "./MobilePortfolio.module.css";
 
-const groups = [
-  { name: "Build", summary: "From the interface to the infrastructure.", tools: ["HTML", "CSS", "JavaScript", "Tailwind CSS", "Node.js", "Laravel"] },
-  { name: "Connect", summary: "Data, services, and everything in between.", tools: ["MySQL", "Prisma", "Postman", "Go", "Java"] },
-  { name: "Create", summary: "Exploring new ways to bring ideas to life.", tools: ["Flutter", "Figma", "Blender", "Git", "GitHub", "C++", "C#"] },
-];
 const ease = [.22, 1, .36, 1] as const;
 
 // SVG keeps the arrow monochrome and independent of platform emoji/font metrics.
@@ -89,7 +85,7 @@ export default function MobilePortfolio() {
 
   return (
       <div className={styles.mobile}>
-      <header className={styles.header}><a href="#m-home" aria-label="Haikal, home"><HCMonogram /></a><span>SOFTWARE DEVELOPER</span><ThemeToggle /><a href="mailto:haikalcannavaro64@gmail.com" aria-label="Email Haikal"><ArrowUpRight /></a></header>
+      <header className={styles.header}><a href="#m-home" aria-label="Haikal, home"><HCMonogram /></a><span>SOFTWARE DEVELOPER</span><ThemeToggle /><a href={emailHref} aria-label="Email Haikal"><ArrowUpRight /></a></header>
       <main>
         <section id="m-home" ref={hero} className={styles.hero}>
           <div className={styles.issue}><span>PORTFOLIO / SELECTED WORK</span><span>01—04</span></div>
@@ -154,10 +150,10 @@ export default function MobilePortfolio() {
 
         <section id="m-about" className={styles.about}>
           <SectionTitle number="02">THE PERSON BEHIND THE CODE</SectionTitle>
-          <motion.div {...reveal}><h2>A curious mind.<br />A builder’s<br /><em>instinct.</em><span aria-hidden="true"><FacetMark /></span></h2><p>I’m Haikal, an aspiring software developer exploring the space between thoughtful interfaces and the systems that power them.</p><p>I use AI-assisted development to experiment, solve problems, and turn creative ideas into real digital products.</p></motion.div>
+          <motion.div {...reveal}><h2>A curious mind.<br />A builder’s<br /><em>instinct.</em><span aria-hidden="true"><FacetMark /></span></h2>{bio.map(text => <p key={text}>{text}</p>)}</motion.div>
           <button className={styles.aboutToggle} type="button" aria-expanded={aboutOpen} aria-controls="m-journey" onClick={() => setAboutOpen(v => !v)}>MY JOURNEY <motion.span animate={{ rotate: aboutOpen ? 45 : 0 }} transition={{ duration: animate ? .25 : 0 }}>+</motion.span></button>
           <motion.div id="m-journey" initial={false} animate={{ height: aboutOpen ? "auto" : 0, opacity: aboutOpen ? 1 : 0 }} transition={{ duration: animate ? .45 : 0, ease }} className={styles.journey} inert={!aboutOpen}>
-            <div><span>2023 — PRESENT</span><h3>Telkom University Bandung</h3><p>Bachelor of Science in Software Engineering</p></div><div><span>2020 — 2023</span><h3>Pius Tegal Senior Highschool</h3><p>Science Major</p></div>
+            {education.map(item => <div key={item.school}><span>{item.years}</span><h3>{item.school}</h3><p>{item.degree}</p></div>)}
           </motion.div>
         </section>
 
@@ -169,7 +165,7 @@ export default function MobilePortfolio() {
             {skill === i && <motion.span layoutId="skill-indicator" className={styles.tabIndicator} transition={{ type: "spring", stiffness: animate ? 380 : 10000, damping: animate ? 30 : 1000 }} />}<span>{group.name}</span></button>)}</div>
           <div role="tabpanel" id="m-skill-panel" aria-labelledby={`skill-tab-${skill}`} className={styles.skillPanel}><p>{groups[skill].summary}</p><AnimatePresence mode="wait" initial={false}><motion.div key={skill} className={styles.skillChips} initial={{ opacity: animate ? 0 : 1, y: animate ? 10 : 0 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: animate ? 0 : 1, y: animate ? -10 : 0 }} transition={{ duration: animate ? .2 : 0 }}>{groups[skill].tools.map(tool => <ToolCard key={tool} name={tool} />)}</motion.div></AnimatePresence></div>
         </section>
-        <footer id="m-contact" className={styles.contact}><SectionTitle number="04">LET’S MAKE SOMETHING</SectionTitle><motion.a {...reveal} className={styles.contactTitle} href="mailto:haikalcannavaro64@gmail.com">Have an idea?<br /><em>Let’s talk.</em><span><ArrowUpRight /></span></motion.a><div className={styles.socials}><a href="https://github.com/HaikalCannavaro" target="_blank" rel="noopener noreferrer">GITHUB <ArrowUpRight /></a><a href="https://www.instagram.com/haikalcnnvr" target="_blank" rel="noopener noreferrer">INSTAGRAM <ArrowUpRight /></a></div><p>HAIKAL CANNAVARO <span>BUILT WITH CURIOSITY.</span></p></footer>
+        <footer id="m-contact" className={styles.contact}><SectionTitle number="04">LET’S MAKE SOMETHING</SectionTitle><motion.a {...reveal} className={styles.contactTitle} href={emailHref}>Have an idea?<br /><em>Let’s talk.</em><span><ArrowUpRight /></span></motion.a><div className={styles.socials}>{socials.map(link => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label.toUpperCase()} <ArrowUpRight /></a>)}</div><p>HAIKAL CANNAVARO <span>BUILT WITH CURIOSITY.</span></p></footer>
       </main>
       <nav aria-label="Mobile sections" className={styles.dock}>
         <div className={styles.dockTrack} aria-hidden="true">
