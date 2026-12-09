@@ -68,7 +68,7 @@ export default function AvatarScene() {
   return <div ref={holder} className={styles.avatarHolder}>
     {/* A real render of the same model remains available while loading or without WebGL. */}
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img className={styles.avatarPoster} src="/models/haikal-avatar-poster.png" alt="Haikal’s 3D self-portrait in a maroon hoodie" style={{ opacity: ready && !failed ? 0 : 1 }} />
+    <img className={styles.avatarPoster} src="/models/haikal-avatar-poster.webp" alt="Haikal’s 3D self-portrait in a maroon hoodie" style={{ opacity: ready && !failed ? 0 : 1 }} />
     {!failed && visible && <SceneBoundary onError={() => setFailed(true)}><Canvas key={reset} className={styles.avatarCanvas} dpr={[1, 1.5]} camera={{ position: [0, .35, 5], fov: 36 }} frameloop={moving ? "always" : "demand"} gl={{ antialias: true, alpha: true }} onCreated={({ gl }) => { gl.setClearColor(0x000000, 0); }} fallback={<span className={styles.sceneFallback}>3D preview unavailable. Showing portrait.</span>}>
       <ambientLight intensity={1.25} />
       <hemisphereLight args={["#f7f3ea", "#2a2b26", 0.55]} />
