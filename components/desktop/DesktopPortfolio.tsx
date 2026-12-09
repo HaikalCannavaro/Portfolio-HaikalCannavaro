@@ -12,15 +12,11 @@ import useDesktopMotion from "../../hooks/useDesktopMotion";
 import styles from "./DesktopPortfolio.module.css";
 import SceneTransition from "./SceneTransition";
 import DesktopNavigation from "./DesktopNavigation";
+import { bio, desktopSkillGroups as groups, education, email, emailHref, socials } from "../content/profile";
 
 const AvatarScene = dynamic(() => import("./AvatarScene"), { ssr: false });
 
 const ease = [.22, 1, .36, 1] as const;
-const groups = [
-  { title: "Interfaces", note: "The part you see. The details you feel.", tools: ["HTML", "CSS", "JavaScript", "Tailwind CSS", "Figma"] },
-  { title: "Systems", note: "The logic that makes everything work.", tools: ["Node.js", "Laravel", "MySQL", "Prisma", "Go", "Java", "Postman"] },
-  { title: "Experiments", note: "New mediums. New possibilities.", tools: ["Flutter", "Blender", "C++", "C#", "Git", "GitHub"] },
-];
 
 export default function DesktopPortfolio() {
   const animate = useDesktopMotion();
@@ -79,11 +75,11 @@ export default function DesktopPortfolio() {
       <SceneTransition chapter="02" title="Behind the code." subtitle="Meet the curious mind." tone="dark" />
       <section id="d-about" className={styles.about}>
         <div className={styles.sectionLabel}><span>02 / BEHIND THE CODE</span><span>A LITTLE ABOUT ME</span></div>
-        <div className={styles.aboutGrid}><div><motion.span className={styles.aboutStar} style={animate ? { rotate: starRotate } : undefined} aria-hidden="true"><FacetMark /></motion.span><p className={styles.micro}>THINK. BUILD. LEARN. REPEAT.</p></div><div><motion.h2 {...reveal}>A curious mind.<br />A builder’s <em>instinct.</em></motion.h2><div className={styles.aboutCopy}><p>I’m Haikal, an aspiring software developer exploring the space between thoughtful interfaces and the systems that power them.</p><p>I use AI-assisted development to experiment, solve problems, and turn creative ideas into real digital products.</p></div><div className={styles.education}><span>2023 — PRESENT</span><div><h3>Telkom University Bandung</h3><p>B.Sc. in Software Engineering</p></div><span>↗</span></div><div className={styles.education}><span>2020 — 2023</span><div><h3>Pius Tegal Senior Highschool</h3><p>Science Major</p></div><span>↗</span></div></div></div>
+        <div className={styles.aboutGrid}><div><motion.span className={styles.aboutStar} style={animate ? { rotate: starRotate } : undefined} aria-hidden="true"><FacetMark /></motion.span><p className={styles.micro}>THINK. BUILD. LEARN. REPEAT.</p></div><div><motion.h2 {...reveal}>A curious mind.<br />A builder’s <em>instinct.</em></motion.h2><div className={styles.aboutCopy}>{bio.map(text => <p key={text}>{text}</p>)}</div>{education.map(item => <div key={item.school} className={styles.education}><span>{item.years}</span><div><h3>{item.school}</h3><p>{item.degreeShort}</p></div><span>↗</span></div>)}</div></div>
       </section>
       <section id="d-skills" className={styles.skills}><div className={styles.sectionLabel}><span>03 / THE TOOLBOX</span><span>ALWAYS ADDING SOMETHING NEW</span></div><div className={styles.skillsGrid}><h2>Different tools.<br /><em>One mindset.</em></h2><div><div role="tablist" aria-label="Desktop skill categories" className={styles.tabs}>{groups.map((group, i) => <button type="button" role="tab" key={group.title} id={`d-skill-${i}`} aria-selected={skill === i} aria-controls="d-skill-panel" tabIndex={skill === i ? 0 : -1} onClick={() => setSkill(i)} onKeyDown={event => { if (["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) { event.preventDefault(); const next = event.key === "Home" ? 0 : event.key === "End" ? 2 : (i + (event.key === "ArrowRight" ? 1 : -1) + 3) % 3; setSkill(next); document.getElementById(`d-skill-${next}`)?.focus(); } }}>{group.title}<span>↗</span></button>)}</div><div role="tabpanel" id="d-skill-panel" aria-labelledby={`d-skill-${skill}`} className={styles.skillPanel}><p>{groups[skill].note}</p><AnimatePresence initial={false} mode="wait"><motion.div key={skill} className={styles.tools} initial={{ opacity: animate ? 0 : 1, y: animate ? 12 : 0 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: animate ? 0 : 1, y: animate ? -8 : 0 }} transition={{ duration: animate ? .2 : 0 }}>{groups[skill].tools.map(tool => <ToolCard key={tool} name={tool} interactive />)}</motion.div></AnimatePresence></div></div></div></section>
       <SceneTransition chapter="04" title="What’s next?" subtitle="Something we build together." tone="paper" />
-      <footer id="d-contact" className={styles.contact}><div className={styles.sectionLabel}><span>04 / NEXT UP</span><span>YOUR IDEA, MAYBE?</span></div><a className={styles.contactTitle} href="mailto:haikalcannavaro64@gmail.com"><span>Have an idea?<br /><em>Let’s make it real.</em></span><span className={styles.contactArrow}>↗</span></a><div className={styles.contactBottom}><a href="mailto:haikalcannavaro64@gmail.com">haikalcannavaro64@gmail.com ↗</a><div><a href="https://github.com/HaikalCannavaro" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href="https://www.instagram.com/haikalcnnvr" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></div><a href="#d-home">BACK TO TOP ↑</a></div><div className={styles.signoff}><span>HAIKAL CANNAVARO</span><span>BUILT WITH CURIOSITY.</span></div></footer>
+      <footer id="d-contact" className={styles.contact}><div className={styles.sectionLabel}><span>04 / NEXT UP</span><span>YOUR IDEA, MAYBE?</span></div><a className={styles.contactTitle} href={emailHref}><span>Have an idea?<br /><em>Let’s make it real.</em></span><span className={styles.contactArrow}>↗</span></a><div className={styles.contactBottom}><a href={emailHref}>{email} ↗</a><div>{socials.map(link => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label.toUpperCase()} ↗</a>)}</div><a href="#d-home">BACK TO TOP ↑</a></div><div className={styles.signoff}><span>HAIKAL CANNAVARO</span><span>BUILT WITH CURIOSITY.</span></div></footer>
     </main>
   </div>;
 }
