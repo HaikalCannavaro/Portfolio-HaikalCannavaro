@@ -1,11 +1,12 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import styles from "../blog.module.css";
 import ProjectBackLink from "../../../components/projects/ProjectBackLink";
 import ProjectNavigation from "../../../components/projects/ProjectNavigation";
+import { storyMetadata } from "../../../lib/site";
+
+export const metadata = storyMetadata("/blog/foxlogger-internship");
 
 export default function FoxLoggerCaseStudy() {
   return (
@@ -48,6 +49,7 @@ export default function FoxLoggerCaseStudy() {
         <div className={styles.heroImageWrapper} data-story-cover>
           {/* Siapin gambar ilustrasi AI, prompt, atau logo perusahaan di sini */}
           <Image
+            priority
             width={1400}
             height={900}
             sizes="(max-width:768px) 90vw, 65vw"
