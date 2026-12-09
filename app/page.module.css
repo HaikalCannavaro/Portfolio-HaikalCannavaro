@@ -1,9 +1,0 @@
-.Nav{
-    display: inline;
-}
-
-
-
-@media (max-width: 768px) {
-  .desktop { display: none; }
-}
